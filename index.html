@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filtro de Aniversários</title>
+  <link rel="stylesheet" href="./src/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>🎂 Filtro de Aniversários🥳</h1>
+      <p>Faça upload de uma planilha e filtre aniversários por período</p>
+
+      <!-- Upload -->
+      <label class="upload-box">
+        <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" hidden>
+        <div id="uploadLabel">Clique para fazer upload (CSV, XLSX, XLS)</div>
+      </label>
+
+      <!-- Colunas -->
+      <div id="columnsContainer" class="hidden">
+        <div class="form-group">
+          <label>Coluna de Data de Nascimento</label>
+          <select id="dateColumn"></select>
+        </div>
+        <div class="form-group">
+          <label>Coluna de Nome</label>
+          <select id="nameColumn"></select>
+        </div>
+      </div>
+
+      <!-- Filtros -->
+      <div id="filtersContainer" class="hidden">
+        <div class="form-group">
+          <label>Mês</label>
+          <select id="monthSelect">
+            <option value="">Selecione o mês</option>
+            <option value="1">Janeiro</option>
+            <option value="2">Fevereiro</option>
+            <option value="3">Março</option>
+            <option value="4">Abril</option>
+            <option value="5">Maio</option>
+            <option value="6">Junho</option>
+            <option value="7">Julho</option>
+            <option value="8">Agosto</option>
+            <option value="9">Setembro</option>
+            <option value="10">Outubro</option>
+            <option value="11">Novembro</option>
+            <option value="12">Dezembro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Dia Inicial</label>
+          <input type="number" id="startDay" min="1" max="31" placeholder="Ex: 20">
+        </div>
+        <div class="form-group">
+          <label>Dia Final</label>
+          <input type="number" id="endDay" min="1" max="31" placeholder="Ex: 26">
+        </div>
+
+        <div class="buttons">
+          <button id="filterBtn">Filtrar</button>
+          <button id="clearBtn">Limpar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resultados -->
+    <div id="resultsContainer" class="hidden">
+      <h2 id="resultsTitle"></h2>
+      <table id="resultsTable">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Data de Nascimento</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="./src/js/main.js"></script>
+</body>
+</html>
